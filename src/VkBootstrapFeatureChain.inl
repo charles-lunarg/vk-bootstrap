@@ -180,9 +180,6 @@ uint32_t get_structure_size(VkStructureType sType) {
 #if (defined(VK_KHR_shader_bfloat16))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_BFLOAT16_FEATURES_KHR): return sizeof(VkPhysicalDeviceShaderBfloat16FeaturesKHR);
 #endif //(defined(VK_KHR_shader_bfloat16))
-#if defined(VK_ENABLE_BETA_EXTENSIONS) && (defined(VK_KHR_portability_subset))
-        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR): return sizeof(VkPhysicalDevicePortabilitySubsetFeaturesKHR);
-#endif //defined(VK_ENABLE_BETA_EXTENSIONS) && (defined(VK_KHR_portability_subset))
 #if (defined(VK_KHR_shader_clock))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_CLOCK_FEATURES_KHR): return sizeof(VkPhysicalDeviceShaderClockFeaturesKHR);
 #endif //(defined(VK_KHR_shader_clock))
@@ -840,6 +837,9 @@ uint32_t get_structure_size(VkStructureType sType) {
 #if (defined(VK_ARM_data_graph_neural_accelerator_statistics))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM): return sizeof(VkPhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM);
 #endif //(defined(VK_ARM_data_graph_neural_accelerator_statistics))
+#if (defined(VK_EXT_external_semaphore_drm_syncobj))
+        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT): return sizeof(VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT);
+#endif //(defined(VK_EXT_external_semaphore_drm_syncobj))
 #if (defined(VK_EXT_primitive_restart_index))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT): return sizeof(VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT);
 #endif //(defined(VK_EXT_primitive_restart_index))
@@ -852,12 +852,21 @@ uint32_t get_structure_size(VkStructureType sType) {
 #if (defined(VK_NV_cooperative_matrix_decode_vector))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV): return sizeof(VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV);
 #endif //(defined(VK_NV_cooperative_matrix_decode_vector))
+#if (defined(VK_EXT_cooperative_vector))
+        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT): return sizeof(VkPhysicalDeviceCooperativeVectorFeaturesEXT);
+#endif //(defined(VK_EXT_cooperative_vector))
+#if (defined(VK_EXT_shader_early_and_late_fragment_tests))
+        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT): return sizeof(VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT);
+#endif //(defined(VK_EXT_shader_early_and_late_fragment_tests))
 #if (defined(VK_NV_private_data_base_handle))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV): return sizeof(VkPhysicalDevicePrivateDataBaseHandleFeaturesNV);
 #endif //(defined(VK_NV_private_data_base_handle))
 #if (defined(VK_VALVE_buffer_device_address_allocation_alignment))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_FEATURES_VALVE): return sizeof(VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE);
 #endif //(defined(VK_VALVE_buffer_device_address_allocation_alignment))
+#if (defined(VK_NV_ycbcr_image_mipmaps))
+        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV): return sizeof(VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV);
+#endif //(defined(VK_NV_ycbcr_image_mipmaps))
 #if (defined(VK_GOOGLE_hdr_smpte_st_209450_metadata))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE): return sizeof(VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE);
 #endif //(defined(VK_GOOGLE_hdr_smpte_st_209450_metadata))
@@ -2867,72 +2876,6 @@ void merge_VkPhysicalDeviceShaderBfloat16FeaturesKHR(VkPhysicalDeviceShaderBfloa
     current.shaderBFloat16CooperativeMatrix = current.shaderBFloat16CooperativeMatrix || merge_in.shaderBFloat16CooperativeMatrix;
 }
 #endif //(defined(VK_KHR_shader_bfloat16))
-#if defined(VK_ENABLE_BETA_EXTENSIONS) && (defined(VK_KHR_portability_subset))
-void compare_VkPhysicalDevicePortabilitySubsetFeaturesKHR(std::vector<std::string> & error_list, VkPhysicalDevicePortabilitySubsetFeaturesKHR const& supported, VkPhysicalDevicePortabilitySubsetFeaturesKHR const& requested) {
-    if (requested.constantAlphaColorBlendFactors && !supported.constantAlphaColorBlendFactors) {
-        error_list.push_back("Missing feature VkPhysicalDevicePortabilitySubsetFeaturesKHR::constantAlphaColorBlendFactors");
-    }
-    if (requested.events && !supported.events) {
-        error_list.push_back("Missing feature VkPhysicalDevicePortabilitySubsetFeaturesKHR::events");
-    }
-    if (requested.imageViewFormatReinterpretation && !supported.imageViewFormatReinterpretation) {
-        error_list.push_back("Missing feature VkPhysicalDevicePortabilitySubsetFeaturesKHR::imageViewFormatReinterpretation");
-    }
-    if (requested.imageViewFormatSwizzle && !supported.imageViewFormatSwizzle) {
-        error_list.push_back("Missing feature VkPhysicalDevicePortabilitySubsetFeaturesKHR::imageViewFormatSwizzle");
-    }
-    if (requested.imageView2DOn3DImage && !supported.imageView2DOn3DImage) {
-        error_list.push_back("Missing feature VkPhysicalDevicePortabilitySubsetFeaturesKHR::imageView2DOn3DImage");
-    }
-    if (requested.multisampleArrayImage && !supported.multisampleArrayImage) {
-        error_list.push_back("Missing feature VkPhysicalDevicePortabilitySubsetFeaturesKHR::multisampleArrayImage");
-    }
-    if (requested.mutableComparisonSamplers && !supported.mutableComparisonSamplers) {
-        error_list.push_back("Missing feature VkPhysicalDevicePortabilitySubsetFeaturesKHR::mutableComparisonSamplers");
-    }
-    if (requested.pointPolygons && !supported.pointPolygons) {
-        error_list.push_back("Missing feature VkPhysicalDevicePortabilitySubsetFeaturesKHR::pointPolygons");
-    }
-    if (requested.samplerMipLodBias && !supported.samplerMipLodBias) {
-        error_list.push_back("Missing feature VkPhysicalDevicePortabilitySubsetFeaturesKHR::samplerMipLodBias");
-    }
-    if (requested.separateStencilMaskRef && !supported.separateStencilMaskRef) {
-        error_list.push_back("Missing feature VkPhysicalDevicePortabilitySubsetFeaturesKHR::separateStencilMaskRef");
-    }
-    if (requested.shaderSampleRateInterpolationFunctions && !supported.shaderSampleRateInterpolationFunctions) {
-        error_list.push_back("Missing feature VkPhysicalDevicePortabilitySubsetFeaturesKHR::shaderSampleRateInterpolationFunctions");
-    }
-    if (requested.tessellationIsolines && !supported.tessellationIsolines) {
-        error_list.push_back("Missing feature VkPhysicalDevicePortabilitySubsetFeaturesKHR::tessellationIsolines");
-    }
-    if (requested.tessellationPointMode && !supported.tessellationPointMode) {
-        error_list.push_back("Missing feature VkPhysicalDevicePortabilitySubsetFeaturesKHR::tessellationPointMode");
-    }
-    if (requested.triangleFans && !supported.triangleFans) {
-        error_list.push_back("Missing feature VkPhysicalDevicePortabilitySubsetFeaturesKHR::triangleFans");
-    }
-    if (requested.vertexAttributeAccessBeyondStride && !supported.vertexAttributeAccessBeyondStride) {
-        error_list.push_back("Missing feature VkPhysicalDevicePortabilitySubsetFeaturesKHR::vertexAttributeAccessBeyondStride");
-    }
-}
-void merge_VkPhysicalDevicePortabilitySubsetFeaturesKHR(VkPhysicalDevicePortabilitySubsetFeaturesKHR & current, VkPhysicalDevicePortabilitySubsetFeaturesKHR const& merge_in) {
-    current.constantAlphaColorBlendFactors = current.constantAlphaColorBlendFactors || merge_in.constantAlphaColorBlendFactors;
-    current.events = current.events || merge_in.events;
-    current.imageViewFormatReinterpretation = current.imageViewFormatReinterpretation || merge_in.imageViewFormatReinterpretation;
-    current.imageViewFormatSwizzle = current.imageViewFormatSwizzle || merge_in.imageViewFormatSwizzle;
-    current.imageView2DOn3DImage = current.imageView2DOn3DImage || merge_in.imageView2DOn3DImage;
-    current.multisampleArrayImage = current.multisampleArrayImage || merge_in.multisampleArrayImage;
-    current.mutableComparisonSamplers = current.mutableComparisonSamplers || merge_in.mutableComparisonSamplers;
-    current.pointPolygons = current.pointPolygons || merge_in.pointPolygons;
-    current.samplerMipLodBias = current.samplerMipLodBias || merge_in.samplerMipLodBias;
-    current.separateStencilMaskRef = current.separateStencilMaskRef || merge_in.separateStencilMaskRef;
-    current.shaderSampleRateInterpolationFunctions = current.shaderSampleRateInterpolationFunctions || merge_in.shaderSampleRateInterpolationFunctions;
-    current.tessellationIsolines = current.tessellationIsolines || merge_in.tessellationIsolines;
-    current.tessellationPointMode = current.tessellationPointMode || merge_in.tessellationPointMode;
-    current.triangleFans = current.triangleFans || merge_in.triangleFans;
-    current.vertexAttributeAccessBeyondStride = current.vertexAttributeAccessBeyondStride || merge_in.vertexAttributeAccessBeyondStride;
-}
-#endif //defined(VK_ENABLE_BETA_EXTENSIONS) && (defined(VK_KHR_portability_subset))
 #if (defined(VK_KHR_shader_clock))
 void compare_VkPhysicalDeviceShaderClockFeaturesKHR(std::vector<std::string> & error_list, VkPhysicalDeviceShaderClockFeaturesKHR const& supported, VkPhysicalDeviceShaderClockFeaturesKHR const& requested) {
     if (requested.shaderSubgroupClock && !supported.shaderSubgroupClock) {
@@ -5947,6 +5890,16 @@ void merge_VkPhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM(VkPhy
     current.dataGraphNeuralAcceleratorStatistics = current.dataGraphNeuralAcceleratorStatistics || merge_in.dataGraphNeuralAcceleratorStatistics;
 }
 #endif //(defined(VK_ARM_data_graph_neural_accelerator_statistics))
+#if (defined(VK_EXT_external_semaphore_drm_syncobj))
+void compare_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT(std::vector<std::string> & error_list, VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT const& supported, VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT const& requested) {
+    if (requested.externalSemaphoreDrmSyncobj && !supported.externalSemaphoreDrmSyncobj) {
+        error_list.push_back("Missing feature VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT::externalSemaphoreDrmSyncobj");
+    }
+}
+void merge_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT(VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT & current, VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT const& merge_in) {
+    current.externalSemaphoreDrmSyncobj = current.externalSemaphoreDrmSyncobj || merge_in.externalSemaphoreDrmSyncobj;
+}
+#endif //(defined(VK_EXT_external_semaphore_drm_syncobj))
 #if (defined(VK_EXT_primitive_restart_index))
 void compare_VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT(std::vector<std::string> & error_list, VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT const& supported, VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT const& requested) {
     if (requested.primitiveRestartIndex && !supported.primitiveRestartIndex) {
@@ -5987,6 +5940,34 @@ void merge_VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV(VkPhysicalDev
     current.cooperativeMatrixDecodeVector = current.cooperativeMatrixDecodeVector || merge_in.cooperativeMatrixDecodeVector;
 }
 #endif //(defined(VK_NV_cooperative_matrix_decode_vector))
+#if (defined(VK_EXT_cooperative_vector))
+void compare_VkPhysicalDeviceCooperativeVectorFeaturesEXT(std::vector<std::string> & error_list, VkPhysicalDeviceCooperativeVectorFeaturesEXT const& supported, VkPhysicalDeviceCooperativeVectorFeaturesEXT const& requested) {
+    if (requested.cooperativeVector && !supported.cooperativeVector) {
+        error_list.push_back("Missing feature VkPhysicalDeviceCooperativeVectorFeaturesEXT::cooperativeVector");
+    }
+    if (requested.cooperativeVectorTraining && !supported.cooperativeVectorTraining) {
+        error_list.push_back("Missing feature VkPhysicalDeviceCooperativeVectorFeaturesEXT::cooperativeVectorTraining");
+    }
+    if (requested.cooperativeVectorRobustBufferAccess && !supported.cooperativeVectorRobustBufferAccess) {
+        error_list.push_back("Missing feature VkPhysicalDeviceCooperativeVectorFeaturesEXT::cooperativeVectorRobustBufferAccess");
+    }
+}
+void merge_VkPhysicalDeviceCooperativeVectorFeaturesEXT(VkPhysicalDeviceCooperativeVectorFeaturesEXT & current, VkPhysicalDeviceCooperativeVectorFeaturesEXT const& merge_in) {
+    current.cooperativeVector = current.cooperativeVector || merge_in.cooperativeVector;
+    current.cooperativeVectorTraining = current.cooperativeVectorTraining || merge_in.cooperativeVectorTraining;
+    current.cooperativeVectorRobustBufferAccess = current.cooperativeVectorRobustBufferAccess || merge_in.cooperativeVectorRobustBufferAccess;
+}
+#endif //(defined(VK_EXT_cooperative_vector))
+#if (defined(VK_EXT_shader_early_and_late_fragment_tests))
+void compare_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT(std::vector<std::string> & error_list, VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT const& supported, VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT const& requested) {
+    if (requested.shaderEarlyAndLateFragmentTests && !supported.shaderEarlyAndLateFragmentTests) {
+        error_list.push_back("Missing feature VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT::shaderEarlyAndLateFragmentTests");
+    }
+}
+void merge_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT(VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT & current, VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT const& merge_in) {
+    current.shaderEarlyAndLateFragmentTests = current.shaderEarlyAndLateFragmentTests || merge_in.shaderEarlyAndLateFragmentTests;
+}
+#endif //(defined(VK_EXT_shader_early_and_late_fragment_tests))
 #if (defined(VK_NV_private_data_base_handle))
 void compare_VkPhysicalDevicePrivateDataBaseHandleFeaturesNV(std::vector<std::string> & error_list, VkPhysicalDevicePrivateDataBaseHandleFeaturesNV const& supported, VkPhysicalDevicePrivateDataBaseHandleFeaturesNV const& requested) {
     if (requested.privateDataBaseHandle && !supported.privateDataBaseHandle) {
@@ -6007,6 +5988,16 @@ void merge_VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE(V
     current.bufferDeviceAddressAllocationAlignment = current.bufferDeviceAddressAllocationAlignment || merge_in.bufferDeviceAddressAllocationAlignment;
 }
 #endif //(defined(VK_VALVE_buffer_device_address_allocation_alignment))
+#if (defined(VK_NV_ycbcr_image_mipmaps))
+void compare_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV(std::vector<std::string> & error_list, VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV const& supported, VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV const& requested) {
+    if (requested.ycbcrImageMipmaps && !supported.ycbcrImageMipmaps) {
+        error_list.push_back("Missing feature VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV::ycbcrImageMipmaps");
+    }
+}
+void merge_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV(VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV & current, VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV const& merge_in) {
+    current.ycbcrImageMipmaps = current.ycbcrImageMipmaps || merge_in.ycbcrImageMipmaps;
+}
+#endif //(defined(VK_NV_ycbcr_image_mipmaps))
 #if (defined(VK_GOOGLE_hdr_smpte_st_209450_metadata))
 void compare_VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE(std::vector<std::string> & error_list, VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE const& supported, VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE const& requested) {
     if (requested.hdrSmpteSt209450 && !supported.hdrSmpteSt209450) {
@@ -6564,11 +6555,6 @@ void compare_feature_struct(VkStructureType sType, std::vector<std::string> & er
 #if (defined(VK_KHR_shader_bfloat16))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_BFLOAT16_FEATURES_KHR):
             compare_VkPhysicalDeviceShaderBfloat16FeaturesKHR(error_list, *reinterpret_cast<const VkPhysicalDeviceShaderBfloat16FeaturesKHR*>(supported), *reinterpret_cast<const VkPhysicalDeviceShaderBfloat16FeaturesKHR*>(requested));
-            break;
-#endif
-#if defined(VK_ENABLE_BETA_EXTENSIONS) && (defined(VK_KHR_portability_subset))
-        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR):
-            compare_VkPhysicalDevicePortabilitySubsetFeaturesKHR(error_list, *reinterpret_cast<const VkPhysicalDevicePortabilitySubsetFeaturesKHR*>(supported), *reinterpret_cast<const VkPhysicalDevicePortabilitySubsetFeaturesKHR*>(requested));
             break;
 #endif
 #if (defined(VK_KHR_shader_clock))
@@ -7714,6 +7700,11 @@ void compare_feature_struct(VkStructureType sType, std::vector<std::string> & er
             compare_VkPhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM(error_list, *reinterpret_cast<const VkPhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM*>(supported), *reinterpret_cast<const VkPhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM*>(requested));
             break;
 #endif
+#if (defined(VK_EXT_external_semaphore_drm_syncobj))
+        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT):
+            compare_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT(error_list, *reinterpret_cast<const VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT*>(supported), *reinterpret_cast<const VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT*>(requested));
+            break;
+#endif
 #if (defined(VK_EXT_primitive_restart_index))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT):
             compare_VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT(error_list, *reinterpret_cast<const VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT*>(supported), *reinterpret_cast<const VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT*>(requested));
@@ -7734,6 +7725,16 @@ void compare_feature_struct(VkStructureType sType, std::vector<std::string> & er
             compare_VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV(error_list, *reinterpret_cast<const VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV*>(supported), *reinterpret_cast<const VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV*>(requested));
             break;
 #endif
+#if (defined(VK_EXT_cooperative_vector))
+        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT):
+            compare_VkPhysicalDeviceCooperativeVectorFeaturesEXT(error_list, *reinterpret_cast<const VkPhysicalDeviceCooperativeVectorFeaturesEXT*>(supported), *reinterpret_cast<const VkPhysicalDeviceCooperativeVectorFeaturesEXT*>(requested));
+            break;
+#endif
+#if (defined(VK_EXT_shader_early_and_late_fragment_tests))
+        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT):
+            compare_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT(error_list, *reinterpret_cast<const VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT*>(supported), *reinterpret_cast<const VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT*>(requested));
+            break;
+#endif
 #if (defined(VK_NV_private_data_base_handle))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV):
             compare_VkPhysicalDevicePrivateDataBaseHandleFeaturesNV(error_list, *reinterpret_cast<const VkPhysicalDevicePrivateDataBaseHandleFeaturesNV*>(supported), *reinterpret_cast<const VkPhysicalDevicePrivateDataBaseHandleFeaturesNV*>(requested));
@@ -7742,6 +7743,11 @@ void compare_feature_struct(VkStructureType sType, std::vector<std::string> & er
 #if (defined(VK_VALVE_buffer_device_address_allocation_alignment))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_FEATURES_VALVE):
             compare_VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE(error_list, *reinterpret_cast<const VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE*>(supported), *reinterpret_cast<const VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE*>(requested));
+            break;
+#endif
+#if (defined(VK_NV_ycbcr_image_mipmaps))
+        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV):
+            compare_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV(error_list, *reinterpret_cast<const VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV*>(supported), *reinterpret_cast<const VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV*>(requested));
             break;
 #endif
 #if (defined(VK_GOOGLE_hdr_smpte_st_209450_metadata))
@@ -8232,11 +8238,6 @@ void merge_feature_struct(VkStructureType sType, void* current, const void* merg
 #if (defined(VK_KHR_shader_bfloat16))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_BFLOAT16_FEATURES_KHR):
             merge_VkPhysicalDeviceShaderBfloat16FeaturesKHR(*reinterpret_cast<VkPhysicalDeviceShaderBfloat16FeaturesKHR*>(current), *reinterpret_cast<const VkPhysicalDeviceShaderBfloat16FeaturesKHR*>(merge_in));
-            break;
-#endif
-#if defined(VK_ENABLE_BETA_EXTENSIONS) && (defined(VK_KHR_portability_subset))
-        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR):
-            merge_VkPhysicalDevicePortabilitySubsetFeaturesKHR(*reinterpret_cast<VkPhysicalDevicePortabilitySubsetFeaturesKHR*>(current), *reinterpret_cast<const VkPhysicalDevicePortabilitySubsetFeaturesKHR*>(merge_in));
             break;
 #endif
 #if (defined(VK_KHR_shader_clock))
@@ -9382,6 +9383,11 @@ void merge_feature_struct(VkStructureType sType, void* current, const void* merg
             merge_VkPhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM(*reinterpret_cast<VkPhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM*>(current), *reinterpret_cast<const VkPhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM*>(merge_in));
             break;
 #endif
+#if (defined(VK_EXT_external_semaphore_drm_syncobj))
+        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT):
+            merge_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT(*reinterpret_cast<VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT*>(current), *reinterpret_cast<const VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT*>(merge_in));
+            break;
+#endif
 #if (defined(VK_EXT_primitive_restart_index))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT):
             merge_VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT(*reinterpret_cast<VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT*>(current), *reinterpret_cast<const VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT*>(merge_in));
@@ -9402,6 +9408,16 @@ void merge_feature_struct(VkStructureType sType, void* current, const void* merg
             merge_VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV(*reinterpret_cast<VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV*>(current), *reinterpret_cast<const VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV*>(merge_in));
             break;
 #endif
+#if (defined(VK_EXT_cooperative_vector))
+        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT):
+            merge_VkPhysicalDeviceCooperativeVectorFeaturesEXT(*reinterpret_cast<VkPhysicalDeviceCooperativeVectorFeaturesEXT*>(current), *reinterpret_cast<const VkPhysicalDeviceCooperativeVectorFeaturesEXT*>(merge_in));
+            break;
+#endif
+#if (defined(VK_EXT_shader_early_and_late_fragment_tests))
+        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT):
+            merge_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT(*reinterpret_cast<VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT*>(current), *reinterpret_cast<const VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT*>(merge_in));
+            break;
+#endif
 #if (defined(VK_NV_private_data_base_handle))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV):
             merge_VkPhysicalDevicePrivateDataBaseHandleFeaturesNV(*reinterpret_cast<VkPhysicalDevicePrivateDataBaseHandleFeaturesNV*>(current), *reinterpret_cast<const VkPhysicalDevicePrivateDataBaseHandleFeaturesNV*>(merge_in));
@@ -9410,6 +9426,11 @@ void merge_feature_struct(VkStructureType sType, void* current, const void* merg
 #if (defined(VK_VALVE_buffer_device_address_allocation_alignment))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_FEATURES_VALVE):
             merge_VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE(*reinterpret_cast<VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE*>(current), *reinterpret_cast<const VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE*>(merge_in));
+            break;
+#endif
+#if (defined(VK_NV_ycbcr_image_mipmaps))
+        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV):
+            merge_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV(*reinterpret_cast<VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV*>(current), *reinterpret_cast<const VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV*>(merge_in));
             break;
 #endif
 #if (defined(VK_GOOGLE_hdr_smpte_st_209450_metadata))

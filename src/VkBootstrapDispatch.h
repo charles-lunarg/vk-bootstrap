@@ -165,6 +165,9 @@ struct InstanceDispatchTable {
 #if (defined(VK_NV_cooperative_matrix))
         fp_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV = reinterpret_cast<PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV>(procAddr(instance, "vkGetPhysicalDeviceCooperativeMatrixPropertiesNV"));
 #endif
+#if (defined(VK_EXT_cooperative_vector))
+        fp_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT = reinterpret_cast<PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT>(procAddr(instance, "vkGetPhysicalDeviceCooperativeVectorPropertiesEXT"));
+#endif
 #if (defined(VK_NV_cooperative_vector))
         fp_vkGetPhysicalDeviceCooperativeVectorPropertiesNV = reinterpret_cast<PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesNV>(procAddr(instance, "vkGetPhysicalDeviceCooperativeVectorPropertiesNV"));
 #endif
@@ -595,6 +598,11 @@ struct InstanceDispatchTable {
 #if (defined(VK_NV_cooperative_matrix))
     VkResult getPhysicalDeviceCooperativeMatrixPropertiesNV(VkPhysicalDevice physicalDevice, uint32_t* pPropertyCount, VkCooperativeMatrixPropertiesNV* pProperties) const noexcept {
         return fp_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV(physicalDevice, pPropertyCount, pProperties);
+    }
+#endif
+#if (defined(VK_EXT_cooperative_vector))
+    VkResult getPhysicalDeviceCooperativeVectorPropertiesEXT(VkPhysicalDevice physicalDevice, uint32_t* pPropertyCount, VkCooperativeVectorPropertiesEXT* pProperties) const noexcept {
+        return fp_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT(physicalDevice, pPropertyCount, pProperties);
     }
 #endif
 #if (defined(VK_NV_cooperative_vector))
@@ -1158,6 +1166,11 @@ struct InstanceDispatchTable {
 #else
     void * fp_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV{};
 #endif
+#if (defined(VK_EXT_cooperative_vector))
+    PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT fp_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT = nullptr;
+#else
+    void * fp_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT{};
+#endif
 #if (defined(VK_NV_cooperative_vector))
     PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesNV fp_vkGetPhysicalDeviceCooperativeVectorPropertiesNV = nullptr;
 #else
@@ -1693,6 +1706,9 @@ struct DispatchTable {
         fp_vkCmdClearDepthStencilImage = reinterpret_cast<PFN_vkCmdClearDepthStencilImage>(procAddr(device, "vkCmdClearDepthStencilImage"));
 #if (defined(VK_KHR_video_queue))
         fp_vkCmdControlVideoCodingKHR = reinterpret_cast<PFN_vkCmdControlVideoCodingKHR>(procAddr(device, "vkCmdControlVideoCodingKHR"));
+#endif
+#if (defined(VK_EXT_cooperative_vector))
+        fp_vkCmdConvertCooperativeVectorMatrixEXT = reinterpret_cast<PFN_vkCmdConvertCooperativeVectorMatrixEXT>(procAddr(device, "vkCmdConvertCooperativeVectorMatrixEXT"));
 #endif
 #if (defined(VK_NV_cooperative_vector))
         fp_vkCmdConvertCooperativeVectorMatrixNV = reinterpret_cast<PFN_vkCmdConvertCooperativeVectorMatrixNV>(procAddr(device, "vkCmdConvertCooperativeVectorMatrixNV"));
@@ -2411,6 +2427,9 @@ struct DispatchTable {
 #endif
 #if (defined(VK_NV_ray_tracing))
         fp_vkCompileDeferredNV = reinterpret_cast<PFN_vkCompileDeferredNV>(procAddr(device, "vkCompileDeferredNV"));
+#endif
+#if (defined(VK_EXT_cooperative_vector))
+        fp_vkConvertCooperativeVectorMatrixEXT = reinterpret_cast<PFN_vkConvertCooperativeVectorMatrixEXT>(procAddr(device, "vkConvertCooperativeVectorMatrixEXT"));
 #endif
 #if (defined(VK_NV_cooperative_vector))
         fp_vkConvertCooperativeVectorMatrixNV = reinterpret_cast<PFN_vkConvertCooperativeVectorMatrixNV>(procAddr(device, "vkConvertCooperativeVectorMatrixNV"));
@@ -3775,6 +3794,11 @@ struct DispatchTable {
         fp_vkCmdControlVideoCodingKHR(commandBuffer, pCodingControlInfo);
     }
 #endif
+#if (defined(VK_EXT_cooperative_vector))
+    void cmdConvertCooperativeVectorMatrixEXT(VkCommandBuffer commandBuffer, uint32_t infoCount, const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) const noexcept {
+        fp_vkCmdConvertCooperativeVectorMatrixEXT(commandBuffer, infoCount, pInfos);
+    }
+#endif
 #if (defined(VK_NV_cooperative_vector))
     void cmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, uint32_t infoCount, const VkConvertCooperativeVectorMatrixInfoNV* pInfos) const noexcept {
         fp_vkCmdConvertCooperativeVectorMatrixNV(commandBuffer, infoCount, pInfos);
@@ -5015,6 +5039,11 @@ struct DispatchTable {
 #if (defined(VK_NV_ray_tracing))
     VkResult compileDeferredNV(VkPipeline pipeline, uint32_t shader) const noexcept {
         return fp_vkCompileDeferredNV(device, pipeline, shader);
+    }
+#endif
+#if (defined(VK_EXT_cooperative_vector))
+    VkResult convertCooperativeVectorMatrixEXT(const VkConvertCooperativeVectorMatrixInfoEXT* pInfo) const noexcept {
+        return fp_vkConvertCooperativeVectorMatrixEXT(device, pInfo);
     }
 #endif
 #if (defined(VK_NV_cooperative_vector))
@@ -7105,6 +7134,11 @@ struct DispatchTable {
 #else
     void * fp_vkCmdControlVideoCodingKHR{};
 #endif
+#if (defined(VK_EXT_cooperative_vector))
+    PFN_vkCmdConvertCooperativeVectorMatrixEXT fp_vkCmdConvertCooperativeVectorMatrixEXT = nullptr;
+#else
+    void * fp_vkCmdConvertCooperativeVectorMatrixEXT{};
+#endif
 #if (defined(VK_NV_cooperative_vector))
     PFN_vkCmdConvertCooperativeVectorMatrixNV fp_vkCmdConvertCooperativeVectorMatrixNV = nullptr;
 #else
@@ -8278,6 +8312,11 @@ struct DispatchTable {
     PFN_vkCompileDeferredNV fp_vkCompileDeferredNV = nullptr;
 #else
     void * fp_vkCompileDeferredNV{};
+#endif
+#if (defined(VK_EXT_cooperative_vector))
+    PFN_vkConvertCooperativeVectorMatrixEXT fp_vkConvertCooperativeVectorMatrixEXT = nullptr;
+#else
+    void * fp_vkConvertCooperativeVectorMatrixEXT{};
 #endif
 #if (defined(VK_NV_cooperative_vector))
     PFN_vkConvertCooperativeVectorMatrixNV fp_vkConvertCooperativeVectorMatrixNV = nullptr;

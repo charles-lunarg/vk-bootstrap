@@ -446,10 +446,6 @@ void merge_VkPhysicalDevicePerformanceQueryFeaturesKHR(VkPhysicalDevicePerforman
 void compare_VkPhysicalDeviceShaderBfloat16FeaturesKHR(std::vector<std::string> & error_list, VkPhysicalDeviceShaderBfloat16FeaturesKHR const& supported, VkPhysicalDeviceShaderBfloat16FeaturesKHR const& requested);
 void merge_VkPhysicalDeviceShaderBfloat16FeaturesKHR(VkPhysicalDeviceShaderBfloat16FeaturesKHR & current, VkPhysicalDeviceShaderBfloat16FeaturesKHR const& merge_in);
 #endif //(defined(VK_KHR_shader_bfloat16))
-#if defined(VK_ENABLE_BETA_EXTENSIONS) && (defined(VK_KHR_portability_subset))
-void compare_VkPhysicalDevicePortabilitySubsetFeaturesKHR(std::vector<std::string> & error_list, VkPhysicalDevicePortabilitySubsetFeaturesKHR const& supported, VkPhysicalDevicePortabilitySubsetFeaturesKHR const& requested);
-void merge_VkPhysicalDevicePortabilitySubsetFeaturesKHR(VkPhysicalDevicePortabilitySubsetFeaturesKHR & current, VkPhysicalDevicePortabilitySubsetFeaturesKHR const& merge_in);
-#endif //defined(VK_ENABLE_BETA_EXTENSIONS) && (defined(VK_KHR_portability_subset))
 #if (defined(VK_KHR_shader_clock))
 void compare_VkPhysicalDeviceShaderClockFeaturesKHR(std::vector<std::string> & error_list, VkPhysicalDeviceShaderClockFeaturesKHR const& supported, VkPhysicalDeviceShaderClockFeaturesKHR const& requested);
 void merge_VkPhysicalDeviceShaderClockFeaturesKHR(VkPhysicalDeviceShaderClockFeaturesKHR & current, VkPhysicalDeviceShaderClockFeaturesKHR const& merge_in);
@@ -1374,6 +1370,10 @@ void merge_VkPhysicalDeviceThrottleHintFeaturesSEC(VkPhysicalDeviceThrottleHintF
 void compare_VkPhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM(std::vector<std::string> & error_list, VkPhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM const& supported, VkPhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM const& requested);
 void merge_VkPhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM(VkPhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM & current, VkPhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM const& merge_in);
 #endif //(defined(VK_ARM_data_graph_neural_accelerator_statistics))
+#if (defined(VK_EXT_external_semaphore_drm_syncobj))
+void compare_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT(std::vector<std::string> & error_list, VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT const& supported, VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT const& requested);
+void merge_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT(VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT & current, VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT const& merge_in);
+#endif //(defined(VK_EXT_external_semaphore_drm_syncobj))
 #if (defined(VK_EXT_primitive_restart_index))
 void compare_VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT(std::vector<std::string> & error_list, VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT const& supported, VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT const& requested);
 void merge_VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT(VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT & current, VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT const& merge_in);
@@ -1390,6 +1390,14 @@ void merge_VkPhysicalDeviceImageTilingControlFeaturesEXT(VkPhysicalDeviceImageTi
 void compare_VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV(std::vector<std::string> & error_list, VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV const& supported, VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV const& requested);
 void merge_VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV(VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV & current, VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV const& merge_in);
 #endif //(defined(VK_NV_cooperative_matrix_decode_vector))
+#if (defined(VK_EXT_cooperative_vector))
+void compare_VkPhysicalDeviceCooperativeVectorFeaturesEXT(std::vector<std::string> & error_list, VkPhysicalDeviceCooperativeVectorFeaturesEXT const& supported, VkPhysicalDeviceCooperativeVectorFeaturesEXT const& requested);
+void merge_VkPhysicalDeviceCooperativeVectorFeaturesEXT(VkPhysicalDeviceCooperativeVectorFeaturesEXT & current, VkPhysicalDeviceCooperativeVectorFeaturesEXT const& merge_in);
+#endif //(defined(VK_EXT_cooperative_vector))
+#if (defined(VK_EXT_shader_early_and_late_fragment_tests))
+void compare_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT(std::vector<std::string> & error_list, VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT const& supported, VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT const& requested);
+void merge_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT(VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT & current, VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT const& merge_in);
+#endif //(defined(VK_EXT_shader_early_and_late_fragment_tests))
 #if (defined(VK_NV_private_data_base_handle))
 void compare_VkPhysicalDevicePrivateDataBaseHandleFeaturesNV(std::vector<std::string> & error_list, VkPhysicalDevicePrivateDataBaseHandleFeaturesNV const& supported, VkPhysicalDevicePrivateDataBaseHandleFeaturesNV const& requested);
 void merge_VkPhysicalDevicePrivateDataBaseHandleFeaturesNV(VkPhysicalDevicePrivateDataBaseHandleFeaturesNV & current, VkPhysicalDevicePrivateDataBaseHandleFeaturesNV const& merge_in);
@@ -1398,6 +1406,10 @@ void merge_VkPhysicalDevicePrivateDataBaseHandleFeaturesNV(VkPhysicalDevicePriva
 void compare_VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE(std::vector<std::string> & error_list, VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE const& supported, VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE const& requested);
 void merge_VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE(VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE & current, VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE const& merge_in);
 #endif //(defined(VK_VALVE_buffer_device_address_allocation_alignment))
+#if (defined(VK_NV_ycbcr_image_mipmaps))
+void compare_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV(std::vector<std::string> & error_list, VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV const& supported, VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV const& requested);
+void merge_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV(VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV & current, VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV const& merge_in);
+#endif //(defined(VK_NV_ycbcr_image_mipmaps))
 #if (defined(VK_GOOGLE_hdr_smpte_st_209450_metadata))
 void compare_VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE(std::vector<std::string> & error_list, VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE const& supported, VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE const& requested);
 void merge_VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE(VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE & current, VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE const& merge_in);

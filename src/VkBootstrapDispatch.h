@@ -128,6 +128,9 @@ struct InstanceDispatchTable {
         fp_vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM = reinterpret_cast<PFN_vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM>(procAddr(instance, "vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM"));
 #endif
         fp_vkEnumeratePhysicalDevices = reinterpret_cast<PFN_vkEnumeratePhysicalDevices>(procAddr(instance, "vkEnumeratePhysicalDevices"));
+#if (defined(VK_NV_application_driver_state))
+        fp_vkGetApplicationDriverStateDataNV = reinterpret_cast<PFN_vkGetApplicationDriverStateDataNV>(procAddr(instance, "vkGetApplicationDriverStateDataNV"));
+#endif
 #if (defined(VK_KHR_get_display_properties2))
         fp_vkGetDisplayModeProperties2KHR = reinterpret_cast<PFN_vkGetDisplayModeProperties2KHR>(procAddr(instance, "vkGetDisplayModeProperties2KHR"));
 #endif
@@ -361,6 +364,9 @@ struct InstanceDispatchTable {
 #if (defined(VK_EXT_direct_mode_display))
         fp_vkReleaseDisplayEXT = reinterpret_cast<PFN_vkReleaseDisplayEXT>(procAddr(instance, "vkReleaseDisplayEXT"));
 #endif
+#if (defined(VK_NV_application_driver_state))
+        fp_vkRestoreApplicationDriverStateNV = reinterpret_cast<PFN_vkRestoreApplicationDriverStateNV>(procAddr(instance, "vkRestoreApplicationDriverStateNV"));
+#endif
 #if (defined(VK_EXT_debug_utils))
         fp_vkSubmitDebugUtilsMessageEXT = reinterpret_cast<PFN_vkSubmitDebugUtilsMessageEXT>(procAddr(instance, "vkSubmitDebugUtilsMessageEXT"));
 #endif
@@ -537,6 +543,11 @@ struct InstanceDispatchTable {
     VkResult enumeratePhysicalDevices(uint32_t* pPhysicalDeviceCount, VkPhysicalDevice* pPhysicalDevices) const noexcept {
         return fp_vkEnumeratePhysicalDevices(instance, pPhysicalDeviceCount, pPhysicalDevices);
     }
+#if (defined(VK_NV_application_driver_state))
+    VkResult getApplicationDriverStateDataNV(VkPhysicalDevice physicalDevice, size_t* pDataSize, void* pData) const noexcept {
+        return fp_vkGetApplicationDriverStateDataNV(physicalDevice, pDataSize, pData);
+    }
+#endif
 #if (defined(VK_KHR_get_display_properties2))
     VkResult getDisplayModeProperties2KHR(VkPhysicalDevice physicalDevice, VkDisplayKHR display, uint32_t* pPropertyCount, VkDisplayModeProperties2KHR* pProperties) const noexcept {
         return fp_vkGetDisplayModeProperties2KHR(physicalDevice, display, pPropertyCount, pProperties);
@@ -936,6 +947,11 @@ struct InstanceDispatchTable {
         return fp_vkReleaseDisplayEXT(physicalDevice, display);
     }
 #endif
+#if (defined(VK_NV_application_driver_state))
+    VkResult restoreApplicationDriverStateNV(VkPhysicalDevice physicalDevice, const VkApplicationDriverStateRestoreInfoNV* pRestoreInfo) const noexcept {
+        return fp_vkRestoreApplicationDriverStateNV(physicalDevice, pRestoreInfo);
+    }
+#endif
 #if (defined(VK_EXT_debug_utils))
     void submitDebugUtilsMessageEXT(VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity, VkDebugUtilsMessageTypeFlagsEXT messageTypes, const VkDebugUtilsMessengerCallbackDataEXT* pCallbackData) const noexcept {
         fp_vkSubmitDebugUtilsMessageEXT(instance, messageSeverity, messageTypes, pCallbackData);
@@ -1105,6 +1121,11 @@ struct InstanceDispatchTable {
     void * fp_vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM{};
 #endif
     PFN_vkEnumeratePhysicalDevices fp_vkEnumeratePhysicalDevices = nullptr;
+#if (defined(VK_NV_application_driver_state))
+    PFN_vkGetApplicationDriverStateDataNV fp_vkGetApplicationDriverStateDataNV = nullptr;
+#else
+    void * fp_vkGetApplicationDriverStateDataNV{};
+#endif
 #if (defined(VK_KHR_get_display_properties2))
     PFN_vkGetDisplayModeProperties2KHR fp_vkGetDisplayModeProperties2KHR = nullptr;
 #else
@@ -1487,6 +1508,11 @@ struct InstanceDispatchTable {
     PFN_vkReleaseDisplayEXT fp_vkReleaseDisplayEXT = nullptr;
 #else
     void * fp_vkReleaseDisplayEXT{};
+#endif
+#if (defined(VK_NV_application_driver_state))
+    PFN_vkRestoreApplicationDriverStateNV fp_vkRestoreApplicationDriverStateNV = nullptr;
+#else
+    void * fp_vkRestoreApplicationDriverStateNV{};
 #endif
 #if (defined(VK_EXT_debug_utils))
     PFN_vkSubmitDebugUtilsMessageEXT fp_vkSubmitDebugUtilsMessageEXT = nullptr;

@@ -615,6 +615,9 @@ uint32_t get_structure_size(VkStructureType sType) {
 #if (defined(VK_NV_linear_color_attachment))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LINEAR_COLOR_ATTACHMENT_FEATURES_NV): return sizeof(VkPhysicalDeviceLinearColorAttachmentFeaturesNV);
 #endif //(defined(VK_NV_linear_color_attachment))
+#if (defined(VK_NV_application_driver_state))
+        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV): return sizeof(VkPhysicalDeviceApplicationDriverStateFeaturesNV);
+#endif //(defined(VK_NV_application_driver_state))
 #if (defined(VK_EXT_image_compression_control_swapchain))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_SWAPCHAIN_FEATURES_EXT): return sizeof(VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT);
 #endif //(defined(VK_EXT_image_compression_control_swapchain))
@@ -867,6 +870,12 @@ uint32_t get_structure_size(VkStructureType sType) {
 #if (defined(VK_NV_ycbcr_image_mipmaps))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV): return sizeof(VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV);
 #endif //(defined(VK_NV_ycbcr_image_mipmaps))
+#if (defined(VK_NV_video_encode_downsampled_pictures))
+        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV): return sizeof(VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV);
+#endif //(defined(VK_NV_video_encode_downsampled_pictures))
+#if (defined(VK_NV_video_encode_rate_limited_quantization_map))
+        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV): return sizeof(VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV);
+#endif //(defined(VK_NV_video_encode_rate_limited_quantization_map))
 #if (defined(VK_GOOGLE_hdr_smpte_st_209450_metadata))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE): return sizeof(VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE);
 #endif //(defined(VK_GOOGLE_hdr_smpte_st_209450_metadata))
@@ -4898,6 +4907,16 @@ void merge_VkPhysicalDeviceLinearColorAttachmentFeaturesNV(VkPhysicalDeviceLinea
     current.linearColorAttachment = current.linearColorAttachment || merge_in.linearColorAttachment;
 }
 #endif //(defined(VK_NV_linear_color_attachment))
+#if (defined(VK_NV_application_driver_state))
+void compare_VkPhysicalDeviceApplicationDriverStateFeaturesNV(std::vector<std::string> & error_list, VkPhysicalDeviceApplicationDriverStateFeaturesNV const& supported, VkPhysicalDeviceApplicationDriverStateFeaturesNV const& requested) {
+    if (requested.applicationDriverState && !supported.applicationDriverState) {
+        error_list.push_back("Missing feature VkPhysicalDeviceApplicationDriverStateFeaturesNV::applicationDriverState");
+    }
+}
+void merge_VkPhysicalDeviceApplicationDriverStateFeaturesNV(VkPhysicalDeviceApplicationDriverStateFeaturesNV & current, VkPhysicalDeviceApplicationDriverStateFeaturesNV const& merge_in) {
+    current.applicationDriverState = current.applicationDriverState || merge_in.applicationDriverState;
+}
+#endif //(defined(VK_NV_application_driver_state))
 #if (defined(VK_EXT_image_compression_control_swapchain))
 void compare_VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT(std::vector<std::string> & error_list, VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT const& supported, VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT const& requested) {
     if (requested.imageCompressionControlSwapchain && !supported.imageCompressionControlSwapchain) {
@@ -5998,6 +6017,26 @@ void merge_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV(VkPhysicalDeviceYcbcrImag
     current.ycbcrImageMipmaps = current.ycbcrImageMipmaps || merge_in.ycbcrImageMipmaps;
 }
 #endif //(defined(VK_NV_ycbcr_image_mipmaps))
+#if (defined(VK_NV_video_encode_downsampled_pictures))
+void compare_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV(std::vector<std::string> & error_list, VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV const& supported, VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV const& requested) {
+    if (requested.videoEncodeDownsampledPictures && !supported.videoEncodeDownsampledPictures) {
+        error_list.push_back("Missing feature VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV::videoEncodeDownsampledPictures");
+    }
+}
+void merge_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV(VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV & current, VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV const& merge_in) {
+    current.videoEncodeDownsampledPictures = current.videoEncodeDownsampledPictures || merge_in.videoEncodeDownsampledPictures;
+}
+#endif //(defined(VK_NV_video_encode_downsampled_pictures))
+#if (defined(VK_NV_video_encode_rate_limited_quantization_map))
+void compare_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV(std::vector<std::string> & error_list, VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV const& supported, VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV const& requested) {
+    if (requested.videoEncodeRateLimitedQuantizationMap && !supported.videoEncodeRateLimitedQuantizationMap) {
+        error_list.push_back("Missing feature VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV::videoEncodeRateLimitedQuantizationMap");
+    }
+}
+void merge_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV(VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV & current, VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV const& merge_in) {
+    current.videoEncodeRateLimitedQuantizationMap = current.videoEncodeRateLimitedQuantizationMap || merge_in.videoEncodeRateLimitedQuantizationMap;
+}
+#endif //(defined(VK_NV_video_encode_rate_limited_quantization_map))
 #if (defined(VK_GOOGLE_hdr_smpte_st_209450_metadata))
 void compare_VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE(std::vector<std::string> & error_list, VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE const& supported, VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE const& requested) {
     if (requested.hdrSmpteSt209450 && !supported.hdrSmpteSt209450) {
@@ -7330,6 +7369,11 @@ void compare_feature_struct(VkStructureType sType, std::vector<std::string> & er
             compare_VkPhysicalDeviceLinearColorAttachmentFeaturesNV(error_list, *reinterpret_cast<const VkPhysicalDeviceLinearColorAttachmentFeaturesNV*>(supported), *reinterpret_cast<const VkPhysicalDeviceLinearColorAttachmentFeaturesNV*>(requested));
             break;
 #endif
+#if (defined(VK_NV_application_driver_state))
+        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV):
+            compare_VkPhysicalDeviceApplicationDriverStateFeaturesNV(error_list, *reinterpret_cast<const VkPhysicalDeviceApplicationDriverStateFeaturesNV*>(supported), *reinterpret_cast<const VkPhysicalDeviceApplicationDriverStateFeaturesNV*>(requested));
+            break;
+#endif
 #if (defined(VK_EXT_image_compression_control_swapchain))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_SWAPCHAIN_FEATURES_EXT):
             compare_VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT(error_list, *reinterpret_cast<const VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT*>(supported), *reinterpret_cast<const VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT*>(requested));
@@ -7748,6 +7792,16 @@ void compare_feature_struct(VkStructureType sType, std::vector<std::string> & er
 #if (defined(VK_NV_ycbcr_image_mipmaps))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV):
             compare_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV(error_list, *reinterpret_cast<const VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV*>(supported), *reinterpret_cast<const VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV*>(requested));
+            break;
+#endif
+#if (defined(VK_NV_video_encode_downsampled_pictures))
+        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV):
+            compare_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV(error_list, *reinterpret_cast<const VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV*>(supported), *reinterpret_cast<const VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV*>(requested));
+            break;
+#endif
+#if (defined(VK_NV_video_encode_rate_limited_quantization_map))
+        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV):
+            compare_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV(error_list, *reinterpret_cast<const VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV*>(supported), *reinterpret_cast<const VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV*>(requested));
             break;
 #endif
 #if (defined(VK_GOOGLE_hdr_smpte_st_209450_metadata))
@@ -9013,6 +9067,11 @@ void merge_feature_struct(VkStructureType sType, void* current, const void* merg
             merge_VkPhysicalDeviceLinearColorAttachmentFeaturesNV(*reinterpret_cast<VkPhysicalDeviceLinearColorAttachmentFeaturesNV*>(current), *reinterpret_cast<const VkPhysicalDeviceLinearColorAttachmentFeaturesNV*>(merge_in));
             break;
 #endif
+#if (defined(VK_NV_application_driver_state))
+        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV):
+            merge_VkPhysicalDeviceApplicationDriverStateFeaturesNV(*reinterpret_cast<VkPhysicalDeviceApplicationDriverStateFeaturesNV*>(current), *reinterpret_cast<const VkPhysicalDeviceApplicationDriverStateFeaturesNV*>(merge_in));
+            break;
+#endif
 #if (defined(VK_EXT_image_compression_control_swapchain))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_SWAPCHAIN_FEATURES_EXT):
             merge_VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT(*reinterpret_cast<VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT*>(current), *reinterpret_cast<const VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT*>(merge_in));
@@ -9431,6 +9490,16 @@ void merge_feature_struct(VkStructureType sType, void* current, const void* merg
 #if (defined(VK_NV_ycbcr_image_mipmaps))
         case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV):
             merge_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV(*reinterpret_cast<VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV*>(current), *reinterpret_cast<const VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV*>(merge_in));
+            break;
+#endif
+#if (defined(VK_NV_video_encode_downsampled_pictures))
+        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV):
+            merge_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV(*reinterpret_cast<VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV*>(current), *reinterpret_cast<const VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV*>(merge_in));
+            break;
+#endif
+#if (defined(VK_NV_video_encode_rate_limited_quantization_map))
+        case(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV):
+            merge_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV(*reinterpret_cast<VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV*>(current), *reinterpret_cast<const VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV*>(merge_in));
             break;
 #endif
 #if (defined(VK_GOOGLE_hdr_smpte_st_209450_metadata))

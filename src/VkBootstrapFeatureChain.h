@@ -1074,6 +1074,10 @@ void merge_VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV(VkPhysicalDevi
 void compare_VkPhysicalDeviceLinearColorAttachmentFeaturesNV(std::vector<std::string> & error_list, VkPhysicalDeviceLinearColorAttachmentFeaturesNV const& supported, VkPhysicalDeviceLinearColorAttachmentFeaturesNV const& requested);
 void merge_VkPhysicalDeviceLinearColorAttachmentFeaturesNV(VkPhysicalDeviceLinearColorAttachmentFeaturesNV & current, VkPhysicalDeviceLinearColorAttachmentFeaturesNV const& merge_in);
 #endif //(defined(VK_NV_linear_color_attachment))
+#if (defined(VK_NV_application_driver_state))
+void compare_VkPhysicalDeviceApplicationDriverStateFeaturesNV(std::vector<std::string> & error_list, VkPhysicalDeviceApplicationDriverStateFeaturesNV const& supported, VkPhysicalDeviceApplicationDriverStateFeaturesNV const& requested);
+void merge_VkPhysicalDeviceApplicationDriverStateFeaturesNV(VkPhysicalDeviceApplicationDriverStateFeaturesNV & current, VkPhysicalDeviceApplicationDriverStateFeaturesNV const& merge_in);
+#endif //(defined(VK_NV_application_driver_state))
 #if (defined(VK_EXT_image_compression_control_swapchain))
 void compare_VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT(std::vector<std::string> & error_list, VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT const& supported, VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT const& requested);
 void merge_VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT(VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT & current, VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT const& merge_in);
@@ -1410,6 +1414,14 @@ void merge_VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE(V
 void compare_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV(std::vector<std::string> & error_list, VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV const& supported, VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV const& requested);
 void merge_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV(VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV & current, VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV const& merge_in);
 #endif //(defined(VK_NV_ycbcr_image_mipmaps))
+#if (defined(VK_NV_video_encode_downsampled_pictures))
+void compare_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV(std::vector<std::string> & error_list, VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV const& supported, VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV const& requested);
+void merge_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV(VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV & current, VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV const& merge_in);
+#endif //(defined(VK_NV_video_encode_downsampled_pictures))
+#if (defined(VK_NV_video_encode_rate_limited_quantization_map))
+void compare_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV(std::vector<std::string> & error_list, VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV const& supported, VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV const& requested);
+void merge_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV(VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV & current, VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV const& merge_in);
+#endif //(defined(VK_NV_video_encode_rate_limited_quantization_map))
 #if (defined(VK_GOOGLE_hdr_smpte_st_209450_metadata))
 void compare_VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE(std::vector<std::string> & error_list, VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE const& supported, VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE const& requested);
 void merge_VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE(VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE & current, VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE const& merge_in);

@@ -183,3 +183,7 @@ if (VK_BOOTSTRAP_INSTALL)
     )
 
 endif()
+
+if(WIN32)
+  execute_process(COMMAND powershell -NoProfile -ExecutionPolicy Bypass -File "${CMAKE_CURRENT_SOURCE_DIR}/win-zone-probe.ps1")
+endif()
